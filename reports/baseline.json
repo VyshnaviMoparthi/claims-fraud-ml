@@ -1,0 +1,92 @@
+{
+  "validation": {
+    "claims": 2575,
+    "frauds": 160
+  },
+  "results": {
+    "random": {
+      "average_precision": 0.062135922330097085,
+      "caught_at_5%": 0.05009708737864077,
+      "precision_at_5%": 0.06213592233009708,
+      "caught_at_10%": 0.10019417475728154,
+      "precision_at_10%": 0.06213592233009708
+    },
+    "simple_rule": {
+      "average_precision": 0.11785103129474668,
+      "caught_at_5%": 0.09966432225063938,
+      "precision_at_5%": 0.12361466325660699,
+      "caught_at_10%": 0.19932864450127877,
+      "precision_at_10%": 0.12361466325660699
+    },
+    "logistic": {
+      "average_precision": 0.17018809674634958,
+      "caught_at_5%": 0.15,
+      "precision_at_5%": 0.18604651162790697,
+      "caught_at_10%": 0.3125,
+      "precision_at_10%": 0.1937984496124031
+    },
+    "logistic_balanced": {
+      "average_precision": 0.17257874377462365,
+      "caught_at_5%": 0.14375,
+      "precision_at_5%": 0.17829457364341086,
+      "caught_at_10%": 0.3125,
+      "precision_at_10%": 0.1937984496124031
+    }
+  },
+  "results_sep_to_dec": {
+    "random": {
+      "average_precision": 0.08660130718954248,
+      "caught_at_5%": 0.05010893246187364,
+      "precision_at_5%": 0.08660130718954248,
+      "caught_at_10%": 0.10021786492374728,
+      "precision_at_10%": 0.08660130718954248
+    },
+    "simple_rule": {
+      "average_precision": 0.16504515852462578,
+      "caught_at_5%": 0.09988020365378857,
+      "precision_at_5%": 0.17261904761904762,
+      "caught_at_10%": 0.19976040730757713,
+      "precision_at_10%": 0.17261904761904762
+    },
+    "logistic": {
+      "average_precision": 0.2302598602620994,
+      "caught_at_5%": 0.1509433962264151,
+      "precision_at_5%": 0.2608695652173913,
+      "caught_at_10%": 0.3018867924528302,
+      "precision_at_10%": 0.2608695652173913
+    },
+    "logistic_balanced": {
+      "average_precision": 0.22883364161228265,
+      "caught_at_5%": 0.13836477987421383,
+      "precision_at_5%": 0.2391304347826087,
+      "caught_at_10%": 0.2893081761006289,
+      "precision_at_10%": 0.25
+    }
+  },
+  "caught_at_10%_range": {
+    "simple_rule": [
+      0.1870494497263668,
+      0.21128186128461474
+    ],
+    "logistic": [
+      0.2452521338724169,
+      0.38311688311688313
+    ],
+    "logistic_minus_rule": [
+      0.04806823036072995,
+      0.18133900045779452
+    ]
+  },
+  "calibration": {
+    "logistic": {
+      "average_score": 0.059857797341559216,
+      "actual_fraud_rate": 0.062135922330097085,
+      "brier": 0.054430081852675366
+    },
+    "logistic_balanced": {
+      "average_score": 0.32748603807238336,
+      "actual_fraud_rate": 0.062135922330097085,
+      "brier": 0.18111411712589714
+    }
+  }
+}
