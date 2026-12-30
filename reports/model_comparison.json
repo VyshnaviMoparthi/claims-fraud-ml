@@ -1,0 +1,100 @@
+{
+  "rule": "Rule, set before looking at validation: switch to XGBoost only if the 95% range of its lead over the default logistic regression (fraud caught in the top 10%) is entirely above zero. Otherwise keep the simpler model.",
+  "models": {
+    "logistic_default": {
+      "params": {},
+      "cv_average_precision": 0.18971356346147228,
+      "validation": {
+        "average_precision": 0.17018809674634958,
+        "caught_at_5%": 0.15,
+        "precision_at_5%": 0.18604651162790697,
+        "caught_at_10%": 0.3125,
+        "precision_at_10%": 0.1937984496124031,
+        "average_score": 0.059857797341559216,
+        "actual_fraud_rate": 0.062135922330097085,
+        "brier": 0.054430081852675366
+      },
+      "sep_to_dec": {
+        "average_precision": 0.2302598602620994,
+        "caught_at_5%": 0.1509433962264151,
+        "precision_at_5%": 0.2608695652173913,
+        "caught_at_10%": 0.3018867924528302,
+        "precision_at_10%": 0.2608695652173913
+      },
+      "caught_at_10%_range": [
+        0.2452521338724169,
+        0.38311688311688313
+      ]
+    },
+    "logistic_tuned": {
+      "params": {
+        "C": 0.1
+      },
+      "cv_average_precision": 0.19305071994755812,
+      "validation": {
+        "average_precision": 0.17987827671451326,
+        "caught_at_5%": 0.1625,
+        "precision_at_5%": 0.20155038759689922,
+        "caught_at_10%": 0.31875,
+        "precision_at_10%": 0.19767441860465115,
+        "average_score": 0.06036170608609375,
+        "actual_fraud_rate": 0.062135922330097085,
+        "brier": 0.05391489652316601
+      },
+      "sep_to_dec": {
+        "average_precision": 0.24417826579008733,
+        "caught_at_5%": 0.16352201257861634,
+        "precision_at_5%": 0.2826086956521739,
+        "caught_at_10%": 0.3081761006289308,
+        "precision_at_10%": 0.266304347826087
+      },
+      "caught_at_10%_range": [
+        0.2527780722210445,
+        0.3885350318471338
+      ]
+    },
+    "xgboost_tuned": {
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.02,
+        "n_estimators": 200,
+        "min_child_weight": 5,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1
+      },
+      "cv_average_precision": 0.23678917802988786,
+      "validation": {
+        "average_precision": 0.2239092634949774,
+        "caught_at_5%": 0.20625,
+        "precision_at_5%": 0.2558139534883721,
+        "caught_at_10%": 0.345435393258427,
+        "precision_at_10%": 0.2142234996951485,
+        "average_score": 0.06236514076590538,
+        "actual_fraud_rate": 0.062135922330097085,
+        "brier": 0.052841126918792725
+      },
+      "sep_to_dec": {
+        "average_precision": 0.28679547554433843,
+        "caught_at_5%": 0.20125786163522014,
+        "precision_at_5%": 0.34782608695652173,
+        "caught_at_10%": 0.3377358490566038,
+        "precision_at_10%": 0.29184782608695653
+      },
+      "caught_at_10%_range": [
+        0.27672129743692886,
+        0.4120866351029291
+      ]
+    }
+  },
+  "xgboost_search_cv": {
+    "trials": 40,
+    "median": 0.19555167968509438,
+    "best": 0.23678917802988786
+  },
+  "xgboost_minus_logistic_range": [
+    -0.03268556732902069,
+    0.09589956779723091
+  ],
+  "chosen": "logistic_default"
+}

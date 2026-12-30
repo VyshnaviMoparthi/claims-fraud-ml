@@ -7,10 +7,10 @@ name = "claims-fraud"
 version = "0.1.0"
 description = "Ranks auto insurance claims by fraud risk so adjusters know which to check first"
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.2", "scikit-learn>=1.5"]
+dependencies = ["pandas>=2.2", "scikit-learn>=1.5", "xgboost>=2.1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["mlflow>=2.16", "pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
