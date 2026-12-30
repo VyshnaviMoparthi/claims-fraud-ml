@@ -3,7 +3,7 @@
 Ranks auto insurance claims by fraud risk, to answer one question: if adjusters can only check 5-10% of claims,
 which ones should they check first?
 
-**Status:** data and baseline are done. Next is XGBoost.
+**Status:** data, baseline and XGBoost comparison are done. Next is choosing a cutoff and checking fairness.
 
 ## Results so far
 
@@ -14,8 +14,13 @@ Checking the riskiest 10% of claims, on months the model hadn't seen (Jul - Dec 
 | Random picks | 10% |
 | Simple rule | 20% |
 | Logistic regression | 31% (range 25-38%) |
+| XGBoost | 35% (range 28-41%) |
 
-These are validation numbers. The 1996 test set is saved for the end. Details in [docs/baseline.md](docs/baseline.md).
+XGBoost's lead could be luck (-3 to +10 points), so logistic regression stays for now. I set that rule before
+scoring on validation. Details in [docs/baseline.md](docs/baseline.md) and
+[docs/model_comparison.md](docs/model_comparison.md).
+
+These are validation numbers. The final score will come from 1996.
 
 ## A trap in the data
 
@@ -30,6 +35,7 @@ pip install -e ".[dev]"
 # download fraud_oracle.csv from Kaggle ("Vehicle Insurance Claim Fraud Detection") into data/raw/
 python scripts/check_data.py        # data problems and the time leak
 python scripts/train_baseline.py    # baseline results
+python scripts/compare_models.py    # XGBoost vs logistic regression, logged to MLflow
 pytest
 ```
 
