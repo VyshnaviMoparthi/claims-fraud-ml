@@ -1,0 +1,338 @@
+{
+  "logistic": {
+    "budget": [
+      {
+        "budget": 0.05,
+        "reviews": 129,
+        "frauds_found": 24.0,
+        "caught": 0.15,
+        "hit_rate": 0.18604651162790697,
+        "extra_hit_rate": 0.18604651162790697,
+        "cutoff": 0.2004404858002703
+      },
+      {
+        "budget": 0.1,
+        "reviews": 258,
+        "frauds_found": 50.0,
+        "caught": 0.3125,
+        "hit_rate": 0.1937984496124031,
+        "extra_hit_rate": 0.20155038759689922,
+        "cutoff": 0.1594785156068642
+      },
+      {
+        "budget": 0.15,
+        "reviews": 387,
+        "frauds_found": 74.0,
+        "caught": 0.4625,
+        "hit_rate": 0.19121447028423771,
+        "extra_hit_rate": 0.18604651162790697,
+        "cutoff": 0.13416509625556405
+      },
+      {
+        "budget": 0.2,
+        "reviews": 515,
+        "frauds_found": 91.0,
+        "caught": 0.56875,
+        "hit_rate": 0.1766990291262136,
+        "extra_hit_rate": 0.1328125,
+        "cutoff": 0.11175493417006747
+      },
+      {
+        "budget": 0.3,
+        "reviews": 773,
+        "frauds_found": 114.0,
+        "caught": 0.7125,
+        "hit_rate": 0.14747736093143596,
+        "extra_hit_rate": 0.08914728682170543,
+        "cutoff": 0.08405379752045132
+      }
+    ],
+    "calibration": [
+      {
+        "band": "(-0.001, 0.03]",
+        "claims": 1381,
+        "frauds": 13,
+        "average_score": 0.008151554302396188,
+        "actual_rate": 0.00941346850108617
+      },
+      {
+        "band": "(0.03, 0.1]",
+        "claims": 596,
+        "frauds": 49,
+        "average_score": 0.0723085622562877,
+        "actual_rate": 0.08221476510067115
+      },
+      {
+        "band": "(0.1, 0.15]",
+        "claims": 294,
+        "frauds": 36,
+        "average_score": 0.12312953058653758,
+        "actual_rate": 0.12244897959183673
+      },
+      {
+        "band": "(0.15, 0.2]",
+        "claims": 174,
+        "frauds": 38,
+        "average_score": 0.17057254975620298,
+        "actual_rate": 0.21839080459770116
+      },
+      {
+        "band": "(0.2, 1.0]",
+        "claims": 130,
+        "frauds": 24,
+        "average_score": 0.2607763300625923,
+        "actual_rate": 0.18461538461538463
+      }
+    ],
+    "by_sex": {
+      "Female": {
+        "claims": 1279.0,
+        "frauds": 49.0,
+        "fraud_rate": 0.03831118060985145,
+        "flagged": 0.07036747458952307,
+        "wrongly_flagged": 0.06585365853658537,
+        "caught": 0.1836734693877551
+      },
+      "Male": {
+        "claims": 6692.0,
+        "frauds": 375.0,
+        "fraud_rate": 0.05603705917513449,
+        "flagged": 0.10609683203825464,
+        "wrongly_flagged": 0.09434858318822226,
+        "caught": 0.304
+      }
+    },
+    "by_age": {
+      "16-17": {
+        "claims": 132.0,
+        "frauds": 8.0,
+        "fraud_rate": 0.06060606060606061,
+        "flagged": 0.2878787878787879,
+        "wrongly_flagged": 0.25,
+        "caught": 0.875
+      },
+      "18-25": {
+        "claims": 397.0,
+        "frauds": 20.0,
+        "fraud_rate": 0.05037783375314862,
+        "flagged": 0.14609571788413098,
+        "wrongly_flagged": 0.13793103448275862,
+        "caught": 0.3
+      },
+      "26-35": {
+        "claims": 2930.0,
+        "frauds": 181.0,
+        "fraud_rate": 0.061774744027303756,
+        "flagged": 0.10034129692832765,
+        "wrongly_flagged": 0.08839578028373954,
+        "caught": 0.281767955801105
+      },
+      "36-50": {
+        "claims": 2841.0,
+        "frauds": 143.0,
+        "fraud_rate": 0.05033438929954241,
+        "flagged": 0.09714889123548047,
+        "wrongly_flagged": 0.08895478131949593,
+        "caught": 0.2517482517482518
+      },
+      "51-65": {
+        "claims": 1417.0,
+        "frauds": 58.0,
+        "fraud_rate": 0.040931545518701484,
+        "flagged": 0.07833450952717008,
+        "wrongly_flagged": 0.0684326710816777,
+        "caught": 0.3103448275862069
+      },
+      "over 65": {
+        "claims": 254.0,
+        "frauds": 14.0,
+        "fraud_rate": 0.05511811023622047,
+        "flagged": 0.09055118110236221,
+        "wrongly_flagged": 0.075,
+        "caught": 0.35714285714285715
+      }
+    },
+    "gaps": {
+      "men_minus_women_wrongly_flagged": [
+        0.012217107405362483,
+        0.04366535455365634
+      ],
+      "men_minus_women_caught": [
+        -0.0031142857142856836,
+        0.22770068027210888
+      ],
+      "18-25_minus_others_wrongly_flagged": [
+        0.017256537888120642,
+        0.08524593150801488
+      ]
+    }
+  },
+  "xgboost": {
+    "budget": [
+      {
+        "budget": 0.05,
+        "reviews": 129,
+        "frauds_found": 33.0,
+        "caught": 0.20625,
+        "hit_rate": 0.2558139534883721,
+        "extra_hit_rate": 0.2558139534883721,
+        "cutoff": 0.18176652491092682
+      },
+      {
+        "budget": 0.1,
+        "reviews": 258,
+        "frauds_found": 55.26966292134831,
+        "caught": 0.345435393258427,
+        "hit_rate": 0.2142234996951485,
+        "extra_hit_rate": 0.1726330459019249,
+        "cutoff": 0.16328540444374084
+      },
+      {
+        "budget": 0.15,
+        "reviews": 387,
+        "frauds_found": 74.0,
+        "caught": 0.4625,
+        "hit_rate": 0.19121447028423771,
+        "extra_hit_rate": 0.1451964114624162,
+        "cutoff": 0.14951682090759277
+      },
+      {
+        "budget": 0.2,
+        "reviews": 515,
+        "frauds_found": 92.66666666666667,
+        "caught": 0.5791666666666667,
+        "hit_rate": 0.17993527508090615,
+        "extra_hit_rate": 0.14583333333333337,
+        "cutoff": 0.1290513128042221
+      },
+      {
+        "budget": 0.3,
+        "reviews": 773,
+        "frauds_found": 123.72727272727273,
+        "caught": 0.7732954545454546,
+        "hit_rate": 0.16006115488651065,
+        "extra_hit_rate": 0.12038994597134133,
+        "cutoff": 0.0881403237581253
+      }
+    ],
+    "calibration": [
+      {
+        "band": "(-0.001, 0.03]",
+        "claims": 1360,
+        "frauds": 9,
+        "average_score": 0.006866571959108114,
+        "actual_rate": 0.006617647058823529
+      },
+      {
+        "band": "(0.03, 0.1]",
+        "claims": 589,
+        "frauds": 44,
+        "average_score": 0.08255833387374878,
+        "actual_rate": 0.07470288624787776
+      },
+      {
+        "band": "(0.1, 0.15]",
+        "claims": 243,
+        "frauds": 33,
+        "average_score": 0.1271030157804489,
+        "actual_rate": 0.13580246913580246
+      },
+      {
+        "band": "(0.15, 0.2]",
+        "claims": 322,
+        "frauds": 56,
+        "average_score": 0.17078649997711182,
+        "actual_rate": 0.17391304347826086
+      },
+      {
+        "band": "(0.2, 1.0]",
+        "claims": 61,
+        "frauds": 18,
+        "average_score": 0.2745172381401062,
+        "actual_rate": 0.29508196721311475
+      }
+    ],
+    "by_sex": {
+      "Female": {
+        "claims": 1279.0,
+        "frauds": 49.0,
+        "fraud_rate": 0.03831118060985145,
+        "flagged": 0.10320562939796717,
+        "wrongly_flagged": 0.091869918699187,
+        "caught": 0.3877551020408163
+      },
+      "Male": {
+        "claims": 6692.0,
+        "frauds": 375.0,
+        "fraud_rate": 0.05603705917513449,
+        "flagged": 0.114166168559474,
+        "wrongly_flagged": 0.10036409688143105,
+        "caught": 0.3466666666666667
+      }
+    },
+    "by_age": {
+      "16-17": {
+        "claims": 132.0,
+        "frauds": 8.0,
+        "fraud_rate": 0.06060606060606061,
+        "flagged": 0.2727272727272727,
+        "wrongly_flagged": 0.23387096774193547,
+        "caught": 0.875
+      },
+      "18-25": {
+        "claims": 397.0,
+        "frauds": 20.0,
+        "fraud_rate": 0.05037783375314862,
+        "flagged": 0.163727959697733,
+        "wrongly_flagged": 0.15384615384615385,
+        "caught": 0.35
+      },
+      "26-35": {
+        "claims": 2930.0,
+        "frauds": 181.0,
+        "fraud_rate": 0.061774744027303756,
+        "flagged": 0.13174061433447098,
+        "wrongly_flagged": 0.11240451073117497,
+        "caught": 0.425414364640884
+      },
+      "36-50": {
+        "claims": 2841.0,
+        "frauds": 143.0,
+        "fraud_rate": 0.05033438929954241,
+        "flagged": 0.10278071101724745,
+        "wrongly_flagged": 0.09303187546330616,
+        "caught": 0.2867132867132867
+      },
+      "51-65": {
+        "claims": 1417.0,
+        "frauds": 58.0,
+        "fraud_rate": 0.040931545518701484,
+        "flagged": 0.06774876499647142,
+        "wrongly_flagged": 0.06254598969830757,
+        "caught": 0.1896551724137931
+      },
+      "over 65": {
+        "claims": 254.0,
+        "frauds": 14.0,
+        "fraud_rate": 0.05511811023622047,
+        "flagged": 0.08267716535433071,
+        "wrongly_flagged": 0.0625,
+        "caught": 0.42857142857142855
+      }
+    },
+    "gaps": {
+      "men_minus_women_wrongly_flagged": [
+        -0.009330941413735812,
+        0.02643958231176423
+      ],
+      "men_minus_women_caught": [
+        -0.19194557823129255,
+        0.09910204081632651
+      ],
+      "18-25_minus_others_wrongly_flagged": [
+        0.02116687753644903,
+        0.09320265880899266
+      ]
+    }
+  }
+}

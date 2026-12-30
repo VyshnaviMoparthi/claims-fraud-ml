@@ -3,7 +3,7 @@
 Ranks auto insurance claims by fraud risk, to answer one question: if adjusters can only check 5-10% of claims,
 which ones should they check first?
 
-**Status:** data, baseline and XGBoost comparison are done. Next is choosing a cutoff and checking fairness.
+**Status:** models, review cutoff and fairness checks are done. Next is the final test on 1996.
 
 ## Results so far
 
@@ -19,6 +19,10 @@ Checking the riskiest 10% of claims, on months the model hadn't seen (Jul - Dec 
 XGBoost's lead could be luck (-3 to +10 points), so logistic regression stays for now. I set that rule before
 scoring on validation. Details in [docs/baseline.md](docs/baseline.md) and
 [docs/model_comparison.md](docs/model_comparison.md).
+
+**Fairness:** sex and age aren't inputs, but logistic regression still wrongly flags men more than women (9.4% against
+6.6% of honest claims), and both models wrongly flag young drivers more. See
+[docs/review_and_fairness.md](docs/review_and_fairness.md).
 
 These are validation numbers. The final score will come from 1996.
 
@@ -36,6 +40,7 @@ pip install -e ".[dev]"
 python scripts/check_data.py        # data problems and the time leak
 python scripts/train_baseline.py    # baseline results
 python scripts/compare_models.py    # XGBoost vs logistic regression, logged to MLflow
+python scripts/review_scores.py     # review cutoff, calibration and fairness
 pytest
 ```
 
