@@ -76,7 +76,6 @@ sex or age in the decision, which is a legal and policy question, not a modeling
 would need to be settled before launch. Here, the score only orders a queue for a person to check, and it should never
 deny a claim.
 
-## Next
+## Update
 
-The final test on 1996, once, with both models. The fairness gap and the top scores are two more reasons to keep
-XGBoost in it.
+These results come from 1995. On 1996 the higher scores held up much worse. See [final_test.md](final_test.md).

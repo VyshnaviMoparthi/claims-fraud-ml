@@ -3,28 +3,27 @@
 Ranks auto insurance claims by fraud risk, to answer one question: if adjusters can only check 5-10% of claims,
 which ones should they check first?
 
-**Status:** models, review cutoff and fairness checks are done. Next is the final test on 1996.
+**Status:** the final test is done. Next is showing the reasons behind each score.
 
-## Results so far
+## Results
 
-Checking the riskiest 10% of claims, on months the model hadn't seen (Jul - Dec 1995):
+Checking the riskiest 10% of claims:
 
-| | Share of fraud found |
-|---|---|
-| Random picks | 10% |
-| Simple rule | 20% |
-| Logistic regression | 31% (range 25-38%) |
-| XGBoost | 35% (range 28-41%) |
+| | Validation (Jul - Dec 1995) | Final test (1996) |
+|---|---|---|
+| Random picks | 10% | 10% |
+| Simple rule | 20% | 21% |
+| Logistic regression (chosen) | 31% | 23% |
+| XGBoost | 35% | 27% |
 
-XGBoost's lead could be luck (-3 to +10 points), so logistic regression stays for now. I set that rule before
-scoring on validation. Details in [docs/baseline.md](docs/baseline.md) and
-[docs/model_comparison.md](docs/model_comparison.md).
+**The model did worse on 1996.** Its lead over a one-line rule there could be luck, and its higher scores stopped
+meaning much. I wouldn't launch it as it is. XGBoost's lead over logistic regression could also be luck, so the
+simpler model stays. See [docs/final_test.md](docs/final_test.md).
 
-**Fairness:** sex and age aren't inputs, but logistic regression still wrongly flags men more than women (9.4% against
-6.6% of honest claims), and both models wrongly flag young drivers more. See
+**Fairness:** sex and age aren't inputs, but young drivers are still wrongly flagged more often. See
 [docs/review_and_fairness.md](docs/review_and_fairness.md).
 
-These are validation numbers. The final score will come from 1996.
+Earlier steps: [baseline](docs/baseline.md), [model comparison](docs/model_comparison.md).
 
 ## A trap in the data
 
@@ -41,6 +40,7 @@ python scripts/check_data.py        # data problems and the time leak
 python scripts/train_baseline.py    # baseline results
 python scripts/compare_models.py    # XGBoost vs logistic regression, logged to MLflow
 python scripts/review_scores.py     # review cutoff, calibration and fairness
+python scripts/final_test.py        # the 1996 test
 pytest
 ```
 
